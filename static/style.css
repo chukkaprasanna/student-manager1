@@ -1,0 +1,131 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.mobile-container{
+    width:100%;
+    max-width:420px;
+    background:white;
+    border-radius:35px;
+    padding:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    overflow:hidden;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.header h1{
+    color:#2575fc;
+    font-size:32px;
+    margin-bottom:8px;
+}
+
+.header p{
+    color:gray;
+    font-size:14px;
+}
+
+.form-box{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.form-box input{
+    padding:15px;
+    border:none;
+    background:#f3f4f6;
+    border-radius:15px;
+    font-size:15px;
+    outline:none;
+    transition:0.3s;
+}
+
+.form-box input:focus{
+    background:white;
+    border:2px solid #2575fc;
+}
+
+.form-box button{
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(to right,#2575fc,#6a11cb);
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+.form-box button:hover{
+    transform:scale(1.03);
+}
+
+.table-container{
+    margin-top:25px;
+    max-height:300px;
+    overflow-y:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#2575fc;
+    color:white;
+    padding:12px;
+    font-size:14px;
+    position:sticky;
+    top:0;
+}
+
+td{
+    text-align:center;
+    padding:12px;
+    border-bottom:1px solid #eee;
+    font-size:14px;
+}
+
+tr:hover{
+    background:#f9fafb;
+}
+
+.delete-btn{
+    background:#ff4d4d;
+    color:white;
+    padding:8px 12px;
+    border-radius:10px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.delete-btn:hover{
+    background:#e60000;
+}
+
+.table-container::-webkit-scrollbar{
+    width:6px;
+}
+
+.table-container::-webkit-scrollbar-thumb{
+    background:#2575fc;
+    border-radius:10px;
+}

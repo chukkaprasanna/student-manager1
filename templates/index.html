@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medication Management App</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="mobile-container">
+
+        <div class="header">
+            <h1>💊 MedTracker</h1>
+            <p>Your Smart Medication Reminder</p>
+        </div>
+
+        <form action="/add" method="POST" class="form-box">
+
+            <input type="text"
+                   name="patient_name"
+                   placeholder="Patient Name"
+                   required>
+
+            <input type="text"
+                   name="medicine_name"
+                   placeholder="Medicine Name"
+                   required>
+
+            <input type="text"
+                   name="dosage"
+                   placeholder="Dosage (e.g. 500mg)"
+                   required>
+
+            <input type="time"
+                   name="medicine_time"
+                   required>
+
+            <button type="submit">
+                Add Medication
+            </button>
+
+        </form>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Medicine</th>
+                        <th>Dosage</th>
+                        <th>Time</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for med in medications %}
+
+                    <tr>
+                        <td>{{ med[1] }}</td>
+                        <td>{{ med[2] }}</td>
+                        <td>{{ med[3] }}</td>
+
+                        <td class="med-time">
+                            {{ med[4] }}
+                        </td>
+
+                        <td>
+                            <a href="/delete/{{ med[0] }}"
+                               class="delete-btn">
+
+                                ✖
+
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
